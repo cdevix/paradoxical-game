@@ -1,0 +1,114 @@
+{
+  "author": "",
+  "category": "",
+  "dimension": "",
+  "extensionNamespace": "",
+  "fullName": "",
+  "gdevelopVersion": "",
+  "helpPath": "",
+  "iconUrl": "",
+  "name": "Player",
+  "previewIconUrl": "",
+  "shortDescription": "",
+  "version": "",
+  "description": "",
+  "tags": [],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT"
+  },
+  "eventsBasedBehaviors": [
+    {
+      "description": "",
+      "fullName": "",
+      "helpPath": "",
+      "iconUrl": "",
+      "name": "PlayerBehavior",
+      "objectType": "Sprite",
+      "previewIconUrl": "",
+      "eventsFunctions": [
+        {
+          "fullName": "",
+          "functionType": "Action",
+          "name": "doStepPreEvents",
+          "sentence": "",
+          "events": [],
+          "parameters": [
+            {
+              "description": "Object",
+              "name": "Object",
+              "supplementaryInformation": "Sprite",
+              "type": "object"
+            },
+            {
+              "description": "Behavior",
+              "name": "Behavior",
+              "supplementaryInformation": "Player::PlayerBehavior",
+              "type": "behavior"
+            }
+          ],
+          "objectGroups": []
+        }
+      ],
+      "eventsFunctionsFolderStructure": {
+        "folderName": "__ROOT",
+        "children": [
+          {
+            "functionName": "doStepPreEvents"
+          }
+        ]
+      },
+      "propertyDescriptors": [
+        {
+          "value": "",
+          "type": "Behavior",
+          "label": "Персонаж платформера",
+          "extraInformation": [
+            "PlatformBehavior::PlatformerObjectBehavior"
+          ],
+          "choices": [],
+          "name": "PlatformerObject"
+        },
+        {
+          "value": "",
+          "type": "Behavior",
+          "label": "Маппер клавиатуры для платформера",
+          "extraInformation": [
+            "BehaviorRemapper::RemapForPlatformer"
+          ],
+          "choices": [],
+          "name": "RemapForPlatformer"
+        },
+        {
+          "value": "",
+          "type": "Behavior",
+          "label": "Плавная камера",
+          "extraInformation": [
+            "SmoothCamera::SmoothCamera"
+          ],
+          "choices": [],
+          "name": "SmoothCamera"
+        }
+      ],
+      "propertiesFolderStructure": {
+        "folderName": "__ROOT",
+        "children": [
+          {
+            "propertyName": "PlatformerObject"
+          },
+          {
+            "propertyName": "RemapForPlatformer"
+          },
+          {
+            "propertyName": "SmoothCamera"
+          }
+        ]
+      }
+    }
+  ],
+  "eventsBasedObjects": []
+}
