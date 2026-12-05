@@ -24,7 +24,8 @@
     "zoomFactor": 0.6197916666666679,
     "windowMask": false,
     "selectedLayer": "",
-    "gameEditorMode": "instances-editor"
+    "gameEditorMode": "instances-editor",
+    "editorMode": "2d-editor"
   },
   "objectsGroups": [],
   "variables": [],
@@ -465,6 +466,20 @@
           "booleanParameters": {
             "isCastingShadow": true
           }
+        },
+        {
+          "effectType": "AdvancedBloom",
+          "name": "AdvancedBloom",
+          "doubleParameters": {
+            "bloomScale": 0.7,
+            "blur": 4,
+            "brightness": 0.7,
+            "padding": 0,
+            "quality": 7,
+            "threshold": 0.5
+          },
+          "stringParameters": {},
+          "booleanParameters": {}
         }
       ]
     }
@@ -473,6 +488,10 @@
     {
       "name": "Animation",
       "type": "AnimatableCapability::AnimatableBehavior"
+    },
+    {
+      "name": "DialogTriggerBehavior",
+      "type": "DialogTrigger::DialogTriggerBehavior"
     },
     {
       "name": "Effect",
@@ -507,6 +526,10 @@
       "type": "PlatformBehavior::PlatformBehavior"
     },
     {
+      "name": "PlatformerMultitouchMapper",
+      "type": "SpriteMultitouchJoystick::PlatformerMultitouchMapper"
+    },
+    {
       "name": "PlatformerObject",
       "type": "PlatformBehavior::PlatformerObjectBehavior"
     },
@@ -537,6 +560,10 @@
     {
       "name": "VerticalTiledSpriteParallax",
       "type": "Parallax::VerticalTiledSpriteParallax"
+    },
+    {
+      "name": "ZombieBehavior",
+      "type": "Zombie::ZombieBehavior"
     },
     {
       "name": "cursor",

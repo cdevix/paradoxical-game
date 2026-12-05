@@ -204,13 +204,14 @@
       "actions": [
         {
           "type": {
-            "value": "ZoomCamera"
+            "value": "CameraZoom::ZoomWithSpeed"
           },
           "parameters": [
             "",
-            "CameraZoom() + 1",
+            "2",
             "",
-            ""
+            "0",
+            "MouseX()"
           ]
         }
       ]
@@ -230,16 +231,22 @@
       "actions": [
         {
           "type": {
-            "value": "ZoomCamera"
+            "value": "CameraZoom::ZoomWithSpeed"
           },
           "parameters": [
             "",
-            "CameraZoom() - 1",
+            "0.5",
             "",
-            ""
+            "0",
+            "MouseX()"
           ]
         }
       ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [],
+      "actions": []
     },
     {
       "type": "BuiltinCommonInstructions::Comment",
@@ -265,6 +272,17 @@
             "Zombie",
             "",
             "",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "inverted": true,
+            "value": "Health::Health::IsDead"
+          },
+          "parameters": [
+            "Zombie",
+            "Health",
             ""
           ]
         }
@@ -328,16 +346,322 @@
       "actions": [
         {
           "type": {
-            "value": "AnimatableCapability::AnimatableBehavior::SetName"
+            "value": "Scene"
           },
           "parameters": [
-            "Player",
-            "Animation",
-            "=",
-            "\"Dead\""
+            "",
+            "\"YouDied\"",
+            ""
           ]
         }
       ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Comment",
+      "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+      },
+      "comment": "Mobile Controls (or mobile mode)"
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [
+        {
+          "type": {
+            "value": "BooleanVariable"
+          },
+          "parameters": [
+            "MobileControlsEnabled",
+            "True",
+            ""
+          ]
+        }
+      ],
+      "actions": [],
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "SceneJustBegins"
+              },
+              "parameters": [
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "ZoomCamera"
+              },
+              "parameters": [
+                "",
+                "4",
+                "",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "TextObject::Text::SetFontSize"
+              },
+              "parameters": [
+                "AmmoHUD",
+                "=",
+                "50"
+              ]
+            },
+            {
+              "type": {
+                "value": "BBText::SetFontSize"
+              },
+              "parameters": [
+                "DialogText",
+                "=",
+                "30"
+              ]
+            },
+            {
+              "type": {
+                "value": "OpacityCapability::OpacityBehavior::SetValue"
+              },
+              "parameters": [
+                "MobileExitToMenuButton",
+                "Opacity",
+                "=",
+                "200"
+              ]
+            },
+            {
+              "type": {
+                "value": "OpacityCapability::OpacityBehavior::SetValue"
+              },
+              "parameters": [
+                "MobileShootControl",
+                "Opacity",
+                "=",
+                "200"
+              ]
+            },
+            {
+              "type": {
+                "value": "OpacityCapability::OpacityBehavior::SetValue"
+              },
+              "parameters": [
+                "MobileMoveControl",
+                "Opacity",
+                "=",
+                "200"
+              ]
+            },
+            {
+              "type": {
+                "value": "OpacityCapability::OpacityBehavior::SetValue"
+              },
+              "parameters": [
+                "MobilePlayerJumpButton",
+                "Opacity",
+                "=",
+                "200"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "SetX"
+              },
+              "parameters": [
+                "MobileShootControl",
+                "=",
+                "SceneWindowWidth() - 350"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetX"
+              },
+              "parameters": [
+                "MobilePlayerJumpButton",
+                "=",
+                "SceneWindowWidth() - 400"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "PanelSpriteButton::PanelSpriteButton::IsClicked"
+              },
+              "parameters": [
+                "MobileExitToMenuButton",
+                "="
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "Scene"
+              },
+              "parameters": [
+                "MobileShootControl",
+                "\"WelcomeScreen\"",
+                "SceneWindowWidth() - 350"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "PanelSpriteButton::PanelSpriteButton::IsPressed"
+              },
+              "parameters": [
+                "MobilePlayerJumpButton",
+                "="
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "PlatformBehavior::SimulateJumpKey"
+              },
+              "parameters": [
+                "Player",
+                "PlatformerObject"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsDirectionPushed8Way"
+              },
+              "parameters": [
+                "MobileMoveControl",
+                "\"UpRight\"",
+                "-0.1"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "PlatformBehavior::SimulateLadderKey"
+              },
+              "parameters": [
+                "Player",
+                "PlatformerObject"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsDirectionPushed8Way"
+              },
+              "parameters": [
+                "MobileMoveControl",
+                "\"UpLeft\"",
+                "-0.1"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "PlatformBehavior::SimulateLadderKey"
+              },
+              "parameters": [
+                "Player",
+                "PlatformerObject"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [
+        {
+          "type": {
+            "value": "BooleanVariable"
+          },
+          "parameters": [
+            "MobileControlsEnabled",
+            "=",
+            ""
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": {
+            "value": "Delete"
+          },
+          "parameters": [
+            "MobileMoveControl",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "Delete"
+          },
+          "parameters": [
+            "MobileShootControl",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "Delete"
+          },
+          "parameters": [
+            "MobileExitToMenuButton",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "Delete"
+          },
+          "parameters": [
+            "MobilePlayerJumpButton",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [],
+      "actions": []
     },
     {
       "type": "BuiltinCommonInstructions::Comment",
@@ -356,11 +680,12 @@
       "conditions": [
         {
           "type": {
-            "value": "PlatformBehavior::IsJumping"
+            "value": "Health::Health::IsDead"
           },
           "parameters": [
             "Player",
-            "PlatformerObject"
+            "Health",
+            ""
           ]
         }
       ],
@@ -373,24 +698,14 @@
             "Player",
             "Animation",
             "=",
-            "\"Jumping\""
+            "\"PlayerDead\""
           ]
         }
       ]
     },
     {
-      "type": "BuiltinCommonInstructions::Standard",
-      "conditions": [
-        {
-          "type": {
-            "value": "PlatformBehavior::IsOnFloor"
-          },
-          "parameters": [
-            "Player",
-            "PlatformerObject"
-          ]
-        }
-      ],
+      "type": "BuiltinCommonInstructions::Else",
+      "conditions": [],
       "actions": [],
       "events": [
         {
@@ -398,7 +713,7 @@
           "conditions": [
             {
               "type": {
-                "value": "PlatformBehavior::PlatformerObjectBehavior::IsMovingEvenALittle"
+                "value": "PlatformBehavior::IsJumping"
               },
               "parameters": [
                 "Player",
@@ -415,7 +730,7 @@
                 "Player",
                 "Animation",
                 "=",
-                "\"Running\""
+                "\"PlayerJumping\""
               ]
             }
           ]
@@ -425,8 +740,7 @@
           "conditions": [
             {
               "type": {
-                "inverted": true,
-                "value": "PlatformBehavior::PlatformerObjectBehavior::IsMovingEvenALittle"
+                "value": "PlatformBehavior::IsOnFloor"
               },
               "parameters": [
                 "Player",
@@ -434,16 +748,78 @@
               ]
             }
           ],
-          "actions": [
+          "actions": [],
+          "events": [
             {
-              "type": {
-                "value": "AnimatableCapability::AnimatableBehavior::SetName"
-              },
-              "parameters": [
-                "Player",
-                "Animation",
-                "=",
-                "\"Idle\""
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "inverted": true,
+                    "value": "PlatformBehavior::PlatformerObjectBehavior::IsMovingEvenALittle"
+                  },
+                  "parameters": [
+                    "Player",
+                    "PlatformerObject"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "AnimatableCapability::AnimatableBehavior::SetName"
+                  },
+                  "parameters": [
+                    "Player",
+                    "Animation",
+                    "=",
+                    "\"PlayerIdle\""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "Show"
+                  },
+                  "parameters": [
+                    "HandAndGun",
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "PlatformBehavior::PlatformerObjectBehavior::IsMovingEvenALittle"
+                  },
+                  "parameters": [
+                    "Player",
+                    "PlatformerObject"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "AnimatableCapability::AnimatableBehavior::SetName"
+                  },
+                  "parameters": [
+                    "Player",
+                    "Animation",
+                    "=",
+                    "\"PlayerRunning\""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "Hide"
+                  },
+                  "parameters": [
+                    "HandAndGun"
+                  ]
+                }
               ]
             }
           ]
@@ -460,6 +836,33 @@
           "parameters": [
             "",
             "\"a\""
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": {
+            "value": "FlippableCapability::FlippableBehavior::FlipX"
+          },
+          "parameters": [
+            "Player",
+            "Flippable",
+            "yes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [
+        {
+          "type": {
+            "value": "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsDirectionPushed4Way"
+          },
+          "parameters": [
+            "MobileMoveControl",
+            "\"Left\"",
+            ""
           ]
         }
       ],
@@ -501,6 +904,60 @@
           ]
         }
       ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [
+        {
+          "type": {
+            "value": "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsDirectionPushed4Way"
+          },
+          "parameters": [
+            "MobileMoveControl",
+            "\"Right\"",
+            ""
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": {
+            "value": "FlippableCapability::FlippableBehavior::FlipX"
+          },
+          "parameters": [
+            "Player",
+            "Flippable",
+            "no"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Comment",
+      "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+      },
+      "comment": "Player double-jump"
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [
+        {
+          "type": {
+            "value": "PlatformBehavior::IsJumping"
+          },
+          "parameters": [
+            "Player",
+            "PlatformerObject"
+          ]
+        }
+      ],
+      "actions": []
     },
     {
       "type": "BuiltinCommonInstructions::Comment",
@@ -575,49 +1032,128 @@
       "conditions": [
         {
           "type": {
-            "value": "PosX"
+            "inverted": true,
+            "value": "Health::Health::IsDead"
           },
           "parameters": [
             "Zombie",
-            "<",
-            "Player.X()"
+            "Health",
+            ""
           ]
         }
       ],
-      "actions": [
+      "actions": [],
+      "events": [
         {
-          "type": {
-            "value": "PlatformBehavior::SimulateRightKey"
-          },
-          "parameters": [
-            "Zombie",
-            "PlatformerObject"
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "PosX"
+              },
+              "parameters": [
+                "Zombie",
+                "<",
+                "Player.X()"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "PlatformBehavior::SimulateRightKey"
+              },
+              "parameters": [
+                "Zombie",
+                "PlatformerObject"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Else",
+          "conditions": [
+            {
+              "type": {
+                "value": "PosX"
+              },
+              "parameters": [
+                "Zombie",
+                ">",
+                "Player.X()"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "PlatformBehavior::SimulateLeftKey"
+              },
+              "parameters": [
+                "Zombie",
+                "PlatformerObject"
+              ]
+            }
           ]
         }
       ]
     },
     {
-      "type": "BuiltinCommonInstructions::Else",
+      "type": "BuiltinCommonInstructions::Standard",
       "conditions": [
         {
           "type": {
-            "value": "PosX"
+            "value": "CollisionNP"
           },
           "parameters": [
             "Zombie",
-            ">",
-            "Player.X()"
+            "PistolBullet",
+            "",
+            "",
+            ""
           ]
         }
       ],
       "actions": [
         {
           "type": {
-            "value": "PlatformBehavior::SimulateLeftKey"
+            "value": "Health::Health::Hit"
           },
           "parameters": [
             "Zombie",
-            "PlatformerObject"
+            "Health",
+            "40",
+            "",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [
+        {
+          "type": {
+            "value": "Health::Health::IsDead"
+          },
+          "parameters": [
+            "Zombie",
+            "Health",
+            ""
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": {
+            "value": "AnimatableCapability::AnimatableBehavior::SetName"
+          },
+          "parameters": [
+            "Zombie",
+            "Animation",
+            "=",
+            "\"Dead\""
           ]
         }
       ]
@@ -657,6 +1193,26 @@
             "0",
             ""
           ]
+        },
+        {
+          "type": {
+            "value": "FireBullet::FireBullet::IsReadyToShoot"
+          },
+          "parameters": [
+            "HandAndGun",
+            "FireBullet",
+            "<"
+          ]
+        },
+        {
+          "type": {
+            "value": "BooleanVariable"
+          },
+          "parameters": [
+            "MobileControlsEnabled",
+            "=",
+            ""
+          ]
         }
       ],
       "actions": [
@@ -672,7 +1228,7 @@
             "PistolBullet",
             "MouseX(\"\", 0)",
             "MouseY(\"\", 0)",
-            "700",
+            "200",
             ""
           ]
         },
@@ -685,6 +1241,187 @@
             "FireBullet",
             "=",
             "HandAndGun.FireBullet::AmmoQuantity() - 1",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "PlaySound"
+          },
+          "parameters": [
+            "",
+            "GunShoot1.wav",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "AddForceTowardPosition"
+          },
+          "parameters": [
+            "Player",
+            "MouseX()",
+            "MouseY()",
+            "-400",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [
+        {
+          "type": {
+            "value": "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed"
+          },
+          "parameters": [
+            "MobileShootControl",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "FireBullet::FireBullet::AmmoQuantity"
+          },
+          "parameters": [
+            "HandAndGun",
+            "FireBullet",
+            ">",
+            "0",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "FireBullet::FireBullet::IsReadyToShoot"
+          },
+          "parameters": [
+            "HandAndGun",
+            "FireBullet",
+            "<"
+          ]
+        },
+        {
+          "type": {
+            "value": "BooleanVariable"
+          },
+          "parameters": [
+            "MobileControlsEnabled",
+            "True",
+            ""
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": {
+            "value": "FireBullet::FireBullet::Fire"
+          },
+          "parameters": [
+            "HandAndGun",
+            "FireBullet",
+            "Player.X()",
+            "Player.Y() + 5",
+            "PistolBullet",
+            "MobileShootControl.StickAngle()",
+            "200",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "FireBullet::FireBullet::SetAmmoQuantityOp"
+          },
+          "parameters": [
+            "HandAndGun",
+            "FireBullet",
+            "=",
+            "HandAndGun.FireBullet::AmmoQuantity() - 1",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "PlaySound"
+          },
+          "parameters": [
+            "",
+            "GunShoot1.wav",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "AddForceTowardPosition"
+          },
+          "parameters": [
+            "Player",
+            "MouseX()",
+            "MouseY()",
+            "-400",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [
+        {
+          "type": {
+            "value": "BooleanVariable"
+          },
+          "parameters": [
+            "MobileControlsEnabled",
+            "False",
+            ""
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": {
+            "value": "RotateTowardPosition"
+          },
+          "parameters": [
+            "HandAndGun",
+            "MouseX()",
+            "MouseY()",
+            "360",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [
+        {
+          "type": {
+            "value": "BooleanVariable"
+          },
+          "parameters": [
+            "MobileControlsEnabled",
+            "True",
+            ""
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": {
+            "value": "RotateTowardAngle"
+          },
+          "parameters": [
+            "HandAndGun",
+            "MobileShootControl.StickAngle()",
+            "360",
+            "360",
             ""
           ]
         }
@@ -709,36 +1446,6 @@
     },
     {
       "type": "BuiltinCommonInstructions::Standard",
-      "conditions": [],
-      "actions": [
-        {
-          "type": {
-            "value": "SetXY"
-          },
-          "parameters": [
-            "HandAndGun",
-            "=",
-            "Player.X() - 1",
-            "=",
-            "Player.Y() + 5"
-          ]
-        },
-        {
-          "type": {
-            "value": "RotateTowardPosition"
-          },
-          "parameters": [
-            "HandAndGun",
-            "MouseX()",
-            "MouseY()",
-            "360",
-            ""
-          ]
-        }
-      ]
-    },
-    {
-      "type": "BuiltinCommonInstructions::Standard",
       "conditions": [
         {
           "type": {
@@ -752,6 +1459,63 @@
         }
       ],
       "actions": []
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [
+        {
+          "type": {
+            "inverted": true,
+            "value": "FlippableCapability::FlippableBehavior::FlippedX"
+          },
+          "parameters": [
+            "Player",
+            "Flippable"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": {
+            "value": "SetXY"
+          },
+          "parameters": [
+            "HandAndGun",
+            "=",
+            "Player.X() - 1",
+            "=",
+            "Player.Y() + 5"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [
+        {
+          "type": {
+            "value": "FlippableCapability::FlippableBehavior::FlippedX"
+          },
+          "parameters": [
+            "Player",
+            "Flippable"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": {
+            "value": "SetXY"
+          },
+          "parameters": [
+            "HandAndGun",
+            "=",
+            "Player.X() + 4",
+            "=",
+            "Player.Y() + 5"
+          ]
+        }
+      ]
     },
     {
       "type": "BuiltinCommonInstructions::Comment",
@@ -852,6 +1616,85 @@
         "textG": 0,
         "textR": 0
       },
+      "comment": "Ammo Chest logic"
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [
+        {
+          "type": {
+            "value": "CollisionNP"
+          },
+          "parameters": [
+            "Player",
+            "AmmoChest",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "FireBullet::FireBullet::AmmoQuantity"
+          },
+          "parameters": [
+            "HandAndGun",
+            "FireBullet",
+            "<",
+            "100",
+            ""
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": {
+            "value": "FireBullet::FireBullet::SetAmmoQuantityOp"
+          },
+          "parameters": [
+            "HandAndGun",
+            "FireBullet",
+            "+",
+            "10",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "FlashTransitionPainter::FlashTransitionPainter::PaintEffect"
+          },
+          "parameters": [
+            "FlashEffect",
+            "FlashTransitionPainter",
+            "\"226;226;226\"",
+            "0.2",
+            "\"Flash\"",
+            "\"Both\"",
+            "100",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "Delete"
+          },
+          "parameters": [
+            "AmmoChest",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Comment",
+      "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+      },
       "comment": "Setupping Events Objects"
     },
     {
@@ -871,6 +1714,156 @@
         }
       ],
       "actions": []
+    },
+    {
+      "type": "BuiltinCommonInstructions::Comment",
+      "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+      },
+      "comment": "Dialog Trigger logic"
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [
+        {
+          "type": {
+            "value": "CollisionNP"
+          },
+          "parameters": [
+            "Player",
+            "DialogTrigger",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": {
+            "value": "Show"
+          },
+          "parameters": [
+            "DialogText",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "BBText::SetBBText"
+          },
+          "parameters": [
+            "DialogText",
+            "=",
+            "DialogTrigger.DialogText"
+          ]
+        },
+        {
+          "type": {
+            "value": "Wait"
+          },
+          "parameters": [
+            "DialogTrigger.DialogDelay"
+          ]
+        },
+        {
+          "type": {
+            "value": "Hide"
+          },
+          "parameters": [
+            "DialogText"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [],
+      "actions": [
+        {
+          "type": {
+            "value": "SetCenterX"
+          },
+          "parameters": [
+            "DialogText",
+            "=",
+            "SceneWindowWidth() / 2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Comment",
+      "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+      },
+      "comment": "Shaders"
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [],
+      "actions": [
+        {
+          "type": {
+            "value": "SetLayerEffectParameter"
+          },
+          "parameters": [
+            "",
+            "",
+            "\"Sepia\"",
+            "\"opacity\"",
+            "1 - Player.Health::Health() / 100"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Comment",
+      "color": {
+        "b": 109,
+        "g": 230,
+        "r": 255,
+        "textB": 0,
+        "textG": 0,
+        "textR": 0
+      },
+      "comment": "Pause Menu"
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [
+        {
+          "type": {
+            "value": "KeyFromTextJustPressed"
+          },
+          "parameters": [
+            "",
+            "\"Escape\""
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": {
+            "value": "Scene"
+          },
+          "parameters": [
+            "",
+            "\"WelcomeScreen\"",
+            ""
+          ]
+        }
+      ]
     }
   ]
 }

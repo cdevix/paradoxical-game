@@ -21,10 +21,11 @@
     "gridColor": 10401023,
     "gridAlpha": 0.8,
     "snap": false,
-    "zoomFactor": 0.8081094648115801,
+    "zoomFactor": 0.892646211523028,
     "windowMask": false,
     "selectedLayer": "",
-    "gameEditorMode": "instances-editor"
+    "gameEditorMode": "instances-editor",
+    "editorMode": "2d-editor"
   },
   "objectsGroups": [],
   "variables": [],
@@ -49,14 +50,13 @@
       "angle": 0,
       "customSize": true,
       "depth": 64,
-      "height": 38,
-      "keepRatio": true,
+      "height": 35,
       "layer": "",
       "name": "PlayButton",
       "persistentUuid": "d243c59b-15ba-40b2-afd7-678fd5366778",
       "width": 256,
-      "x": 169,
-      "y": 349,
+      "x": 436,
+      "y": 374,
       "zOrder": 5,
       "numberProperties": [],
       "stringProperties": [],
@@ -72,8 +72,8 @@
       "name": "CreditsButton",
       "persistentUuid": "d8e17c35-900b-45f1-93b5-9cb3fb49d47f",
       "width": 256,
-      "x": 170,
-      "y": 394,
+      "x": 436,
+      "y": 450,
       "zOrder": 6,
       "numberProperties": [],
       "stringProperties": [],
@@ -145,9 +145,41 @@
       "name": "ExitButton",
       "persistentUuid": "ff135f05-7d44-48f1-a437-f8ce9c067b8a",
       "width": 256,
-      "x": 173,
-      "y": 437,
+      "x": 436,
+      "y": 488,
       "zOrder": 10,
+      "numberProperties": [],
+      "stringProperties": [],
+      "initialVariables": []
+    },
+    {
+      "angle": 0,
+      "customSize": true,
+      "depth": 35,
+      "height": 35,
+      "layer": "",
+      "name": "OptionsButton",
+      "persistentUuid": "8d9a5f3f-da9d-48df-bb2a-039e407b44f4",
+      "width": 256,
+      "x": 436,
+      "y": 412,
+      "zOrder": 12,
+      "numberProperties": [],
+      "stringProperties": [],
+      "initialVariables": []
+    },
+    {
+      "angle": 0,
+      "customSize": false,
+      "height": 0,
+      "keepRatio": true,
+      "layer": "",
+      "name": "Subtitle",
+      "persistentUuid": "66a884de-f1d7-4b9c-a20d-0c6a39c68070",
+      "width": 0,
+      "x": 696,
+      "y": 289,
+      "zOrder": 13,
       "numberProperties": [],
       "stringProperties": [],
       "initialVariables": []
@@ -166,7 +198,7 @@
       "variables": [],
       "effects": [],
       "behaviors": [],
-      "string": "v0.0.11",
+      "string": "v0.0.12 Alpha | Cidevia Interactive",
       "font": "PixelifySans",
       "textAlignment": "left",
       "characterSize": 20,
@@ -189,7 +221,7 @@
         "shadowOpacity": 127,
         "smoothed": true,
         "underlined": false,
-        "text": "v0.0.11",
+        "text": "v0.0.12 Alpha | Cidevia Interactive",
         "font": "PixelifySans",
         "textAlignment": "left",
         "verticalTextAlignment": "top",
@@ -370,6 +402,64 @@
       "content": {
         "LabelText": "Exit"
       }
+    },
+    {
+      "assetStoreId": "",
+      "name": "OptionsButton",
+      "persistentUuid": "249155d9-c965-48bb-ae3b-1c28df771bba",
+      "type": "PanelSpriteButton::PanelSpriteButton",
+      "variant": "YouDiedButton",
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "content": {
+        "LabelText": "Options",
+        "HoveredFadeOutDuration": 0.25
+      }
+    },
+    {
+      "assetStoreId": "",
+      "bold": false,
+      "italic": false,
+      "name": "Subtitle",
+      "persistentUuid": "322c4604-96e3-4e4c-9f90-48c923042ed7",
+      "smoothed": true,
+      "type": "TextObject::Text",
+      "underlined": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "string": "Behind the Time",
+      "font": "PixelifySans",
+      "textAlignment": "left",
+      "characterSize": 20,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      },
+      "content": {
+        "bold": false,
+        "isOutlineEnabled": false,
+        "isShadowEnabled": false,
+        "italic": false,
+        "outlineColor": "255;255;255",
+        "outlineThickness": 2,
+        "shadowAngle": 90,
+        "shadowBlurRadius": 2,
+        "shadowColor": "255;255;255",
+        "shadowDistance": 4,
+        "shadowOpacity": 127,
+        "smoothed": true,
+        "underlined": false,
+        "text": "Behind the Time",
+        "font": "PixelifySans",
+        "textAlignment": "left",
+        "verticalTextAlignment": "top",
+        "characterSize": 20,
+        "lineHeight": 0,
+        "color": "255;255;255"
+      }
     }
   ],
   "objectsFolderStructure": {
@@ -385,6 +475,9 @@
         "objectName": "CreditsButton"
       },
       {
+        "objectName": "OptionsButton"
+      },
+      {
         "objectName": "GameLogo"
       },
       {
@@ -392,6 +485,9 @@
       },
       {
         "objectName": "ExitButton"
+      },
+      {
+        "objectName": "Subtitle"
       }
     ]
   },
@@ -491,6 +587,16 @@
             "value": "SetCenterX"
           },
           "parameters": [
+            "OptionsButton",
+            "=",
+            "SceneWindowWidth() / 2"
+          ]
+        },
+        {
+          "type": {
+            "value": "SetCenterX"
+          },
+          "parameters": [
             "CreditsButton",
             "=",
             "SceneWindowWidth() / 2"
@@ -512,6 +618,16 @@
           },
           "parameters": [
             "GameLogo",
+            "=",
+            "SceneWindowWidth() / 2"
+          ]
+        },
+        {
+          "type": {
+            "value": "SetCenterX"
+          },
+          "parameters": [
+            "Subtitle",
             "=",
             "SceneWindowWidth() / 2"
           ]
@@ -602,10 +718,21 @@
             "\"Background\"",
             "0"
           ]
+        },
+        {
+          "type": {
+            "value": "SetZOrder"
+          },
+          "parameters": [
+            "FlashEffect",
+            "=",
+            "999"
+          ]
         }
       ]
     },
     {
+      "disabled": true,
       "type": "BuiltinCommonInstructions::Standard",
       "conditions": [
         {
@@ -657,6 +784,95 @@
             "TargetMap",
             "=",
             "\"Map001\""
+          ]
+        },
+        {
+          "type": {
+            "value": "FlashTransitionPainter::FlashTransitionPainter::PaintEffect"
+          },
+          "parameters": [
+            "FlashEffect",
+            "FlashTransitionPainter",
+            "\"0;0;0\"",
+            "1",
+            "\"Flash\"",
+            "\"Forward\"",
+            "255",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "Wait"
+          },
+          "parameters": [
+            "1"
+          ]
+        },
+        {
+          "type": {
+            "value": "Scene"
+          },
+          "parameters": [
+            "",
+            "\"MoveToMap\"",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [
+        {
+          "type": {
+            "value": "PanelSpriteButton::PanelSpriteButton::IsClicked"
+          },
+          "parameters": [
+            "PlayButton",
+            ""
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": {
+            "value": "SetStringVariable"
+          },
+          "parameters": [
+            "Chapter",
+            "=",
+            "\"0\""
+          ]
+        },
+        {
+          "type": {
+            "value": "SetStringVariable"
+          },
+          "parameters": [
+            "ChapterTitle",
+            "=",
+            "\"Possibilities\""
+          ]
+        },
+        {
+          "type": {
+            "value": "SetStringVariable"
+          },
+          "parameters": [
+            "ChapterSubtitle",
+            "=",
+            "\"Newest mechanics in Paradoxical\""
+          ]
+        },
+        {
+          "type": {
+            "value": "SetStringVariable"
+          },
+          "parameters": [
+            "TargetMap",
+            "=",
+            "\"Map000\""
           ]
         },
         {
@@ -785,6 +1001,66 @@
           "parameters": [
             "",
             "\"Credits\"",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "ResizableCapability::ResizableBehavior::SetWidth"
+          },
+          "parameters": [
+            "BackgroundWidescreen",
+            "Resizable",
+            "=",
+            "SceneWindowWidth() / 2.5"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "BuiltinCommonInstructions::Standard",
+      "conditions": [
+        {
+          "type": {
+            "value": "PanelSpriteButton::PanelSpriteButton::IsClicked"
+          },
+          "parameters": [
+            "OptionsButton",
+            ""
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": {
+            "value": "FlashTransitionPainter::FlashTransitionPainter::PaintEffect"
+          },
+          "parameters": [
+            "FlashEffect",
+            "FlashTransitionPainter",
+            "\"0;0;0\"",
+            "1",
+            "\"Flash\"",
+            "\"Forward\"",
+            "255",
+            ""
+          ]
+        },
+        {
+          "type": {
+            "value": "Wait"
+          },
+          "parameters": [
+            "1"
+          ]
+        },
+        {
+          "type": {
+            "value": "Scene"
+          },
+          "parameters": [
+            "",
+            "\"Options\"",
             ""
           ]
         },
@@ -965,6 +1241,10 @@
       "type": "AnimatableCapability::AnimatableBehavior"
     },
     {
+      "name": "DialogTriggerBehavior",
+      "type": "DialogTrigger::DialogTriggerBehavior"
+    },
+    {
       "name": "Effect",
       "type": "EffectCapability::EffectBehavior"
     },
@@ -997,6 +1277,10 @@
       "type": "PlatformBehavior::PlatformBehavior"
     },
     {
+      "name": "PlatformerMultitouchMapper",
+      "type": "SpriteMultitouchJoystick::PlatformerMultitouchMapper"
+    },
+    {
       "name": "PlatformerObject",
       "type": "PlatformBehavior::PlatformerObjectBehavior"
     },
@@ -1027,6 +1311,10 @@
     {
       "name": "VerticalTiledSpriteParallax",
       "type": "Parallax::VerticalTiledSpriteParallax"
+    },
+    {
+      "name": "ZombieBehavior",
+      "type": "Zombie::ZombieBehavior"
     },
     {
       "name": "cursor",
